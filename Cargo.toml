@@ -1,0 +1,9 @@
+[package]
+name = "crcsum"
+version = "0.1.0"
+edition = "2021"
+authors = ["Ondrej Svoboda"]
+description = "Compute CRC32 and Adler-32 checksums for files."
+license = "MIT"
+
+[dependencies]
