@@ -3,7 +3,7 @@ use std::io::Write;
 use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crcsum::{adler32, checksum_file, crc32, Algorithm, CrcError};
+use crcsum::{adler32, checksum_file, checksum_reader, crc32, Algorithm, CrcError};
 
 #[test]
 fn crc32_known_vector() {
@@ -32,6 +32,15 @@ fn checksum_file_matches_bytes() {
     assert_eq!(checksum_file(&path, Algorithm::Adler32).unwrap(), 0x091E_01DE);
 
     fs::remove_file(path).expect("remove temp file");
+}
+
+#[test]
+fn checksum_reader_matches_bytes() {
+    let mut cursor = std::io::Cursor::new(b"123456789");
+    assert_eq!(
+        checksum_reader(&mut cursor, Algorithm::Crc32).unwrap(),
+        0xCBF4_3926
+    );
 }
 
 #[test]
